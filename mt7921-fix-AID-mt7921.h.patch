@@ -1,0 +1,11 @@
+--- backup/linux-5.15.210/drivers/net/wireless/mediatek/mt76/mt7921/mt7921.h	2026-06-19 08:33:51.000000000 -0300
++++ linux-5.15.210/drivers/net/wireless/mediatek/mt76/mt7921/mt7921.h	2026-06-28 21:13:34.248264572 -0300
+@@ -9,6 +9,8 @@
+ #include "../mt76_connac_mcu.h"
+ #include "regs.h"
+ 
++#define MT7921_MAX_AID                  20 // patch
++
+ #define MT7921_MAX_INTERFACES		4
+ #define MT7921_MAX_WMM_SETS		4
+ #define MT7921_WTBL_SIZE		20

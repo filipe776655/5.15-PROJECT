@@ -1,0 +1,12 @@
+--- backup/linux-5.15.210/drivers/net/wireless/mediatek/mt76/mt7921/main.c	2026-06-19 08:33:51.000000000 -0300
++++ linux-5.15.210/drivers/net/wireless/mediatek/mt76/mt7921/main.c	2026-06-28 21:09:46.994270052 -0300
+@@ -579,6 +579,9 @@
+ 	struct mt7921_vif *mvif = (struct mt7921_vif *)vif->drv_priv;
+ 	int ret, idx;
+ 
++	if (sta->aid > MT7921_MAX_AID)					// patch
++    	 	return -ENOENT;						// patch
++
+ 	idx = mt76_wcid_alloc(dev->mt76.wcid_mask, MT7921_WTBL_STA - 1);
+ 	if (idx < 0)
+ 		return -ENOSPC;
